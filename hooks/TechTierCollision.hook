@@ -1,0 +1,19 @@
+# Moho::func_IsSourceUnit (0x0062EEA0) call sites.
+# Units of different tech tiers ignore each other for collision,
+# steering avoidance and pathfinding blockers. See section/TechTierCollision.cpp.
+
+# Moho::Sim::DoCollisionsFor
+0x00597EC6:
+    call @TierAwareIsSourceUnit
+
+# Moho::CAiSteeringImpl::CheckCollisions
+0x005D397F:
+    call @TierAwareIsSourceUnit
+
+# Moho::COGrid::UnitIsBlocked
+0x00721522:
+    call @TierAwareIsSourceUnit
+
+# Moho::SweptPathBlockedByUnit
+0x0072192F:
+    call @TierAwareIsSourceUnit
